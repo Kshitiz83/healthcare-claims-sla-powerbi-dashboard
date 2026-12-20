@@ -5,7 +5,7 @@ An end-to-end Healthcare Payer Operations & SLA Analytics Dashboard built in Pow
 ![Healthcare Claims & Operations SLA Dashboard](Screenshot%20(841).png)
 
 
-Business Problem & Objective
+## Business Problem & Objective
 
 Healthcare claims operations teams process thousands of high-value claims daily under strict turnaround Service Level Agreements (7-day SLA target). Delayed adjudication, preventable claim denials, and upstream data validation errors directly impact revenue cycle efficiency and payer compliance.
 This dashboard provides operations leads with a single-pane-of-glass view to:
@@ -14,20 +14,20 @@ This dashboard provides operations leads with a single-pane-of-glass view to:
 3. Benchmark Payer Performance: Compare turnaround times, SLA adherence, and validation flag rates across UnitedHealthcare, Optum, Cigna, Aetna, and Humana.
 4. Track Monthly Trends: Correlate monthly submission volume spikes against SLA compliance fluctuations.
 
-Tech Stack & Architecture
+## Tech Stack & Architecture
 
 • BI & Visualization: Power BI Desktop (Custom KPI Cards, Combo Line & Column Chart, Clustered Bar Chart, Conditional Payer Scorecard Table)
 • DAX Measures: CALCULATE, DIVIDE, COUNTROWS, SUM, AVERAGE for dynamic filter-context KPIs
 • SQL Validation: PostgreSQL/ANSI SQL (claims_sla_analysis.sql) mirroring all Power BI aggregations for data reconciliation
 • Synthetic Data Pipeline: Python (Pandas, NumPy) generating a 5,000-record multi-payer claims dataset (generate_claims_data.py)
 
-Key DAX Measures Implemented
+## Key DAX Measures Implemented
 
 • SLA Compliance %: DIVIDE(CALCULATE(COUNTROWS(healthcare_claims_sla), healthcare_claims_sla[Turnaround_Days] <= healthcare_claims_sla[SLA_Target_Days]), [Total Claims], 0)
 • Claim Denial Rate %: DIVIDE(CALCULATE(COUNTROWS(healthcare_claims_sla), healthcare_claims_sla[Claim_Status] = "Denied"), [Total Claims], 0)
 • Data Validation Error Rate %: DIVIDE(CALCULATE(COUNTROWS(healthcare_claims_sla), healthcare_claims_sla[Data_Validation_Error] = "Flagged"), [Total Claims], 0)
 
-Repository Structure
+## Repository Structure
 
 Show Code
 Download diagram SVG
