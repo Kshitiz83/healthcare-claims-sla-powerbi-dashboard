@@ -29,5 +29,9 @@ This dashboard provides operations leads with a single-pane-of-glass view to:
 
 ## Repository Structure
 
-Show Code
-Download diagram SVG
+* **`Healthcare.pbix`** — Interactive Power BI Desktop report
+* **`Screenshot (841).png`** — Executive dashboard preview
+* **`healthcare_claims_sla.csv`** — 5,000-row healthcare claims dataset
+* **`generate_claims_data.py`** — Python data simulation script
+* **`claims_sla_analysis.sql`** — SQL cross-validation queries
+* **`README.md`** — Project documentation
